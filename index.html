@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>VM Web Client</title>
+    <link rel="stylesheet" type="text/css" href="/css/main.css" />
+  </head>
+
+  <body>
+    <!-- Title -->
+    <h2>VM Web Client</h2>
+    <p>Welcome!</p>
+
+    <!-- Login and Logout buttons -->
+    <button id="btn-login" disabled="true" onclick="login()">Log in</button>
+    <button id="btn-logout" disabled="true" onclick="logout()">Log out</button>
+
+    <!-- Content to show once authenticated -->
+    <div class="hidden" id="gated-content">
+
+        <p>
+          You're seeing this content because you're currently
+          <strong>logged in</strong>.
+        </p>
+
+        <!-- User's access token and profile -->
+        <label>
+          Access token:
+          <pre id="ipt-access-token"></pre>
+        </label>
+        <label>
+          User profile:
+          <pre id="ipt-user-profile"></pre>
+        </label>
+
+        <button id="btn-startvm" onclick="startvm()">Start VM</button>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
