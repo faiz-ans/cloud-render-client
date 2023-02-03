@@ -87,6 +87,7 @@ const updateUI = async () => {
 const login = async () => {
   await auth0Client.loginWithRedirect({
     authorizationParams: {
+
       //Redirect to the same page, after logging into the client
       redirect_uri: window.location.origin
     }
@@ -97,18 +98,18 @@ const login = async () => {
 const logout = () => {
   auth0Client.logout({
     logoutParams: {
+
       //Return to the same page, now logged out of the client
       returnTo: window.location.origin
     }
   });
 };
 
-// Start VM function
-const startvm = async (url = serverURL + '/device/', data = {a: 1, b: 'Text'}) => {
+// Start VM function 
+const startvm = async ( url = serverURL + '/device/', data = {a: 1, b: 'Text'} ) => {
 
-  const response = await fetch(url, {
+  const response = await fetch( url, {
     method: 'PATCH',
-    mode: 'cors',
     headers: {
       'Content-Type': 'application/json'
     },

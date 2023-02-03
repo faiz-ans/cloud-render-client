@@ -1,8 +1,12 @@
+body {
+  background-color: slategray;
+}
+
 .hidden {
     display: none;
   }
   
-  label {
+label {
     margin-bottom: 10px;
     display: block;
   }
