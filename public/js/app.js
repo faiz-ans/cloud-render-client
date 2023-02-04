@@ -113,8 +113,8 @@ const startvm = async () => {
     'hardware' : {
       'cpu' : {
         'sockets' : 0,
-        'cores_per_socket' : 0,
-        'threads_per_core' : 0
+        'cores' : 0,
+        'threads' : 0
       },
       'memory' : 0,
       'gpu' : "string",
