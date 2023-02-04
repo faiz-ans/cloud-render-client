@@ -106,9 +106,28 @@ const logout = () => {
 };
 
 // Start VM function 
-const startvm = async ( url = serverURL + '/device/', data = {a: 1, b: 'Text'} ) => {
+const startvm = async () => {
 
-  const response = await fetch( url, {
+  const data = {
+    'user_name' : "string", 
+    'hardware' : {
+      'cpu' : {
+        'sockets' : 0,
+        'cores_per_socket' : 0,
+        'threads_per_core' : 0
+      },
+      'memory' : 0,
+      'gpu' : "string",
+      'disk_space' : 0
+    },
+    'software' : "string",
+    'preferences' : {
+      'language' : "string",
+      'keyboard_layout' : "string"
+    }
+   };
+
+  const response = await fetch( serverURL + '/device/', {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json'
