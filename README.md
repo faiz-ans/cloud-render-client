@@ -4,9 +4,9 @@ This is a single-page web application that serves as the front-end client of the
 
 ## How to Use
 
-### Install / Setup / Deployment
+### Installation
 
-1. Install Node.js and NPM
+1. Install [Node.js](https://nodejs.org/en/download/)
 2. Initialize NPM project - `npm init -y`
 3. Install dependencies: 
     - Express.js - `npm i express`
