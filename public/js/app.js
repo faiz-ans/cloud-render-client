@@ -118,19 +118,19 @@ const startvm = async () => {
       },
       'memory' : 0,
       'gpu' : "string",
-      'disk_space' : 0
+      'storage' : 0
     },
     'software' : "string",
     'preferences' : {
       'language' : "string",
-      'keyboard_layout' : "string"
+      'keyboard' : "string"
     }
    };
 
-  const response = await fetch( serverURL + '/device/', {
+  const response = await fetch( serverURL + '/computer/', {
     method: 'PATCH',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type' : 'application/json'
     },
     body: JSON.stringify(data)
   });
