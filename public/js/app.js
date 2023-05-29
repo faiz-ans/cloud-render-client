@@ -2,7 +2,8 @@ let auth0Client = null;
 
 const fetchAuthConfig = () => fetch("/auth_config.json");
 
-const serverURL = "http://198.59.164.170:8001"; //API Server URL
+//API Server URL
+const serverURL = "http://198.59.164.170:8001"; 
 
 // Configures the Auth0 client
 const configureClient = async () => {
@@ -71,7 +72,7 @@ const updateUI = async () => {
 
       // Insert user profile to HTML element
       document.getElementById("ipt-user-profile").textContent = JSON.stringify(
-      await auth0Client.getUser()
+      await auth0Client.getUser(), null, 2
       );
 
   } 
@@ -105,38 +106,184 @@ const logout = () => {
   });
 };
 
-// Start VM function 
-const startvm = async () => {
+let selectedPCIs = [];
+let selectedSoftware = new Set();
 
-  const data = {
-    'user_name' : "string", 
-    'hardware' : {
-      'cpu' : {
-        'sockets' : 0,
-        'cores' : 0,
-        'threads' : 0
-      },
-      'memory' : 0,
-      'gpu' : "string",
-      'storage' : 0
-    },
-    'software' : "string",
-    'preferences' : {
-      'language' : "string",
-      'keyboard' : "string"
-    }
-   };
+const addPCISelection = () => {
+  const pciSelect = document.getElementById("pci");
+  const selectedOption = pciSelect.options[pciSelect.selectedIndex];
 
-  const response = await fetch( serverURL + '/computer/', {
-    method: 'PATCH',
-    headers: {
-      'Content-Type' : 'application/json'
-    },
-    body: JSON.stringify(data)
-  });
-
-  const content = await response.json();
-
-  console.log(content);
-
+  selectedPCIs.push(selectedOption.value);
+  updateSelectedPCIs();
+  updateRemovePCIButton();
+  showSelectedPCIsSection();
 };
+
+const removePCISelection = () => {
+  const pciSelect = document.getElementById("pci");
+  const selectedOption = pciSelect.options[pciSelect.selectedIndex];
+
+  const index = selectedPCIs.indexOf(selectedOption.value);
+  if (index !== -1) {
+    selectedPCIs.splice(index, 1);
+    updateSelectedPCIs();
+    updateRemovePCIButton();
+    showSelectedPCIsSection();
+  }
+};
+
+const addSoftwareSelection = () => {
+  const softwareSelect = document.getElementById("software");
+  const selectedOption = softwareSelect.options[softwareSelect.selectedIndex];
+
+  selectedSoftware.add(selectedOption.value);
+  updateSelectedSoftware();
+  updateAddSoftwareButton();
+  updateRemoveSoftwareButton();
+  showSelectedSoftwareSection();
+};
+
+const removeSoftwareSelection = () => {
+  const softwareSelect = document.getElementById("software");
+  const selectedOption = softwareSelect.options[softwareSelect.selectedIndex];
+
+  selectedSoftware.delete(selectedOption.value);
+  updateSelectedSoftware();
+  updateAddSoftwareButton();
+  updateRemoveSoftwareButton();
+  showSelectedSoftwareSection();
+};
+
+const updateSelectedPCIs = () => {
+  const selectedPCIsContainer = document.getElementById("selectedPCIs");
+  selectedPCIsContainer.innerHTML = "";
+
+  selectedPCIs.forEach(pci => {
+    const li = document.createElement("li");
+    li.textContent = pci;
+    selectedPCIsContainer.appendChild(li);
+  });
+};
+
+const updateSelectedSoftware = () => {
+  const selectedSoftwareContainer = document.getElementById("selectedSoftware");
+  selectedSoftwareContainer.innerHTML = "";
+
+  selectedSoftware.forEach(software => {
+    const li = document.createElement("li");
+    li.textContent = software;
+    selectedSoftwareContainer.appendChild(li);
+  });
+};
+
+const updateRemovePCIButton = () => {
+  const pciSelect = document.getElementById("pci");
+  const selectedOption = pciSelect.options[pciSelect.selectedIndex];
+  const removePCIButton = document.getElementById("removePCIButton");
+  removePCIButton.disabled = !selectedOption || !selectedPCIs.includes(selectedOption.value);
+};
+
+const updateAddSoftwareButton = () => {
+  const softwareSelect = document.getElementById("software");
+  const selectedOption = softwareSelect.options[softwareSelect.selectedIndex];
+  const addSoftwareButton = document.getElementById("addSoftwareButton");
+  addSoftwareButton.disabled = selectedOption && selectedSoftware.has(selectedOption.value);
+};
+
+const updateRemoveSoftwareButton = () => {
+  const softwareSelect = document.getElementById("software");
+  const selectedOption = softwareSelect.options[softwareSelect.selectedIndex];
+  const removeSoftwareButton = document.getElementById("removeSoftwareButton");
+  removeSoftwareButton.disabled = !selectedOption || !selectedSoftware.has(selectedOption.value);
+};
+
+const showSelectedPCIsSection = () => {
+  const selectedPCIsSection = document.getElementById("selectedPCIsSection");
+  selectedPCIsSection.style.display = selectedPCIs.length > 0 ? "block" : "none";
+};
+
+const showSelectedSoftwareSection = () => {
+  const selectedSoftwareSection = document.getElementById("selectedSoftwareSection");
+  selectedSoftwareSection.style.display = selectedSoftware.size > 0 ? "block" : "none";
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const configForm = document.getElementById("config-form");
+  if(localStorage.getItem('sockets')) { configForm.elements.sockets.value = localStorage.getItem('sockets') };
+  if(localStorage.getItem('cores')) { configForm.elements.cores.value = localStorage.getItem('cores') };
+  if(localStorage.getItem('threads')) { configForm.elements.threads.value = localStorage.getItem('threads') };
+  if(localStorage.getItem('frequency')) { configForm.elements.frequency.value = localStorage.getItem('frequency') };
+  if(localStorage.getItem('memory')) { configForm.elements.memory.value = localStorage.getItem('memory') };
+  if(localStorage.getItem('storage')) { configForm.elements.storage.value = localStorage.getItem('storage') };
+  if(localStorage.getItem('language')) { configForm.elements.language.value = localStorage.getItem('language') };
+  if(localStorage.getItem('keyboard')) { configForm.elements.keyboard.value = localStorage.getItem('keyboard') };
+  if(localStorage.getItem('pci')) { 
+    selectedPCIs = JSON.parse(localStorage.getItem('pci'));
+    updateSelectedPCIs();
+    showSelectedPCIsSection();
+  };
+  if(localStorage.getItem('software')) { 
+    selectedSoftware = new Set(JSON.parse(localStorage.getItem('software')));
+    updateSelectedSoftware();
+    showSelectedSoftwareSection();
+  };
+
+  updateRemovePCIButton();
+  updateAddSoftwareButton();
+  updateRemoveSoftwareButton();
+});
+
+document.getElementById("config-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  localStorage.setItem('sockets', event.target.elements.sockets.value);
+  localStorage.setItem('cores', event.target.elements.cores.value);
+  localStorage.setItem('threads', event.target.elements.threads.value);
+  localStorage.setItem('frequency', event.target.elements.frequency.value);
+  localStorage.setItem('memory', event.target.elements.memory.value);
+  localStorage.setItem('storage', event.target.elements.storage.value);
+  localStorage.setItem('pci', JSON.stringify(selectedPCIs));
+  localStorage.setItem('software', JSON.stringify(Array.from(selectedSoftware)));
+  localStorage.setItem('language', event.target.elements.language.value);
+  localStorage.setItem('keyboard', event.target.elements.keyboard.value);
+
+  const jsonData = {
+    hardware: {
+      cpu: {
+        sockets: parseInt(event.target.elements.sockets.value),
+        cores: parseInt(event.target.elements.cores.value),
+        threads: parseInt(event.target.elements.threads.value),
+      },
+      frequency: parseFloat(event.target.elements.frequency.value),
+      memory: parseFloat(event.target.elements.memory.value),
+      storage: parseFloat(event.target.elements.storage.value),
+      pci: selectedPCIs,
+    },
+    software: "Win10_01",   //Array.from(selectedSoftware).join(","));
+    preferences: {
+      language: event.target.elements.language.value,
+      keyboard: event.target.elements.keyboard.value,
+    },
+  };
+
+  document.getElementById('form-data').textContent = JSON.stringify(jsonData, null, 2);
+  
+  try {
+    const response = await fetch( serverURL + '/vm/', {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(jsonData)
+    });
+
+    if (response.ok) {
+      console.log("Form submitted successfully");
+    } else {
+      console.log("Form submission failed");
+    }
+  } catch (error) {
+    console.log("An error occurred:", error);
+  }
+});
