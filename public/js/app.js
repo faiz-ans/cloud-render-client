@@ -267,6 +267,8 @@ document.getElementById("config-form").addEventListener("submit", async (event) 
     },
   };
 
+  document.getElementById('form-data').parentElement.style.display = 'block';
+  document.getElementById('server-response').parentElement.style.display = 'block';
   document.getElementById('form-data').textContent = JSON.stringify(jsonData, null, 2);
   
   try {
@@ -280,6 +282,9 @@ document.getElementById("config-form").addEventListener("submit", async (event) 
 
     if (response.ok) {
       console.log("Form submitted successfully");
+      const data = await response.json();
+
+      document.getElementById('server-response').innerHTML = JSON.stringify(data, null, 2); 
     } else {
       console.log("Form submission failed");
     }
