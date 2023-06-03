@@ -11,4 +11,4 @@ This is a single-page web application that serves as the front-end client of the
 3. Install dependencies: 
     - Express.js - `npm i express`
 4. Run server - `node app.js`
-5. **Optional**: Runs on port `3000` by default. This can be modified by editting the value of the `port` variable in `server.js`. Note that modifying the port will require the **Callback**, **Logout**, and **Allowed Web Origin** URLs to be updated with the new port in the associated Auth0 application.
+5. **Optional**: Runs on port `3000` by default. This can be modified by editting the value of the `port` variable in `app.js`. Note that modifying the port will require the **Callback**, **Logout**, and **Allowed Web Origin** URLs to be updated with the new port in the associated Auth0 application.
