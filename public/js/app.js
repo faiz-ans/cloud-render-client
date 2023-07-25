@@ -106,9 +106,11 @@ const logout = () => {
   });
 };
 
+// Objects to store selected Host Devices and Software
 let selectedHostDevices = [];
 let selectedSoftware = new Set();
 
+// Function to save selected Host Device
 const addHostDeviceSelection = () => {
   const hostDeviceSelect = document.getElementById("hostdevice");
   const selectedOption = hostDeviceSelect.options[hostDeviceSelect.selectedIndex];
@@ -119,6 +121,7 @@ const addHostDeviceSelection = () => {
   showSelectedHostDevicesSection();
 };
 
+// Function to remove selected Host Device
 const removeHostDeviceSelection = () => {
   const hostDeviceSelect = document.getElementById("hostdevice");
   const selectedOption = hostDeviceSelect.options[hostDeviceSelect.selectedIndex];
@@ -132,6 +135,7 @@ const removeHostDeviceSelection = () => {
   }
 };
 
+// Function to save selected Software
 const addSoftwareSelection = () => {
   const softwareSelect = document.getElementById("software");
   const selectedOption = softwareSelect.options[softwareSelect.selectedIndex];
@@ -143,6 +147,7 @@ const addSoftwareSelection = () => {
   showSelectedSoftwareSection();
 };
 
+// Function to remove selected Software
 const removeSoftwareSelection = () => {
   const softwareSelect = document.getElementById("software");
   const selectedOption = softwareSelect.options[softwareSelect.selectedIndex];
@@ -154,6 +159,7 @@ const removeSoftwareSelection = () => {
   showSelectedSoftwareSection();
 };
 
+// Function to update HTML container to show saved Host Devices
 const updateSelectedHostDevices = () => {
   const selectedHostDevicesContainer = document.getElementById("selectedHostDevices");
   selectedHostDevicesContainer.innerHTML = "";
@@ -165,6 +171,7 @@ const updateSelectedHostDevices = () => {
   });
 };
 
+// Function to update HTML container to show saved Software
 const updateSelectedSoftware = () => {
   const selectedSoftwareContainer = document.getElementById("selectedSoftware");
   selectedSoftwareContainer.innerHTML = "";
@@ -176,6 +183,7 @@ const updateSelectedSoftware = () => {
   });
 };
 
+// Function to update Hose Device "remove" button
 const updateRemoveHostDeviceButton = () => {
   const hostDeviceSelect = document.getElementById("hostdevice");
   const selectedOption = hostDeviceSelect.options[hostDeviceSelect.selectedIndex];
@@ -183,6 +191,7 @@ const updateRemoveHostDeviceButton = () => {
   removeHostDeviceButton.disabled = !selectedOption || !selectedHostDevices.includes(selectedOption.value);
 };
 
+// Function to update Software "add" button
 const updateAddSoftwareButton = () => {
   const softwareSelect = document.getElementById("software");
   const selectedOption = softwareSelect.options[softwareSelect.selectedIndex];
@@ -190,6 +199,7 @@ const updateAddSoftwareButton = () => {
   addSoftwareButton.disabled = selectedOption && selectedSoftware.has(selectedOption.value);
 };
 
+// Function to update Software "remove" button
 const updateRemoveSoftwareButton = () => {
   const softwareSelect = document.getElementById("software");
   const selectedOption = softwareSelect.options[softwareSelect.selectedIndex];
@@ -197,16 +207,19 @@ const updateRemoveSoftwareButton = () => {
   removeSoftwareButton.disabled = !selectedOption || !selectedSoftware.has(selectedOption.value);
 };
 
+// Function to make HTML container for saved Host Devices visible
 const showSelectedHostDevicesSection = () => {
   const selectedHostDevicesSection = document.getElementById("selectedHostDevicesSection");
   selectedHostDevicesSection.style.display = selectedHostDevices.length > 0 ? "block" : "none";
 };
 
+// Function to make HTML container for saved Software visible
 const showSelectedSoftwareSection = () => {
   const selectedSoftwareSection = document.getElementById("selectedSoftwareSection");
   selectedSoftwareSection.style.display = selectedSoftware.size > 0 ? "block" : "none";
 };
 
+// On document contant load
 document.addEventListener("DOMContentLoaded", () => {
   const configForm = document.getElementById("config-form");
   if(localStorage.getItem('sockets')) { configForm.elements.sockets.value = localStorage.getItem('sockets') };
@@ -233,6 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateRemoveSoftwareButton();
 });
 
+// On "Configure Machine" form submission
 document.getElementById("config-form").addEventListener("submit", async (event) => {
   event.preventDefault();
 
