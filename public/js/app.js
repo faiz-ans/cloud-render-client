@@ -106,29 +106,29 @@ const logout = () => {
   });
 };
 
-let selectedPCIs = [];
+let selectedHostDevices = [];
 let selectedSoftware = new Set();
 
-const addPCISelection = () => {
-  const pciSelect = document.getElementById("pci");
-  const selectedOption = pciSelect.options[pciSelect.selectedIndex];
+const addHostDeviceSelection = () => {
+  const hostDeviceSelect = document.getElementById("hostdevice");
+  const selectedOption = hostDeviceSelect.options[hostDeviceSelect.selectedIndex];
 
-  selectedPCIs.push(selectedOption.value);
-  updateSelectedPCIs();
-  updateRemovePCIButton();
-  showSelectedPCIsSection();
+  selectedHostDevices.push(selectedOption.value);
+  updateSelectedHostDevices();
+  updateRemoveHostDeviceButton();
+  showSelectedHostDevicesSection();
 };
 
-const removePCISelection = () => {
-  const pciSelect = document.getElementById("pci");
-  const selectedOption = pciSelect.options[pciSelect.selectedIndex];
+const removeHostDeviceSelection = () => {
+  const hostDeviceSelect = document.getElementById("hostdevice");
+  const selectedOption = hostDeviceSelect.options[hostDeviceSelect.selectedIndex];
 
-  const index = selectedPCIs.indexOf(selectedOption.value);
+  const index = selectedHostDevices.indexOf(selectedOption.value);
   if (index !== -1) {
-    selectedPCIs.splice(index, 1);
-    updateSelectedPCIs();
-    updateRemovePCIButton();
-    showSelectedPCIsSection();
+    selectedHostDevices.splice(index, 1);
+    updateSelectedHostDevices();
+    updateRemoveHostDeviceButton();
+    showSelectedHostDevicesSection();
   }
 };
 
@@ -154,14 +154,14 @@ const removeSoftwareSelection = () => {
   showSelectedSoftwareSection();
 };
 
-const updateSelectedPCIs = () => {
-  const selectedPCIsContainer = document.getElementById("selectedPCIs");
-  selectedPCIsContainer.innerHTML = "";
+const updateSelectedHostDevices = () => {
+  const selectedHostDevicesContainer = document.getElementById("selectedHostDevices");
+  selectedHostDevicesContainer.innerHTML = "";
 
-  selectedPCIs.forEach(pci => {
+  selectedHostDevices.forEach(hostdevice => {
     const li = document.createElement("li");
-    li.textContent = pci;
-    selectedPCIsContainer.appendChild(li);
+    li.textContent = hostdevice;
+    selectedHostDevicesContainer.appendChild(li);
   });
 };
 
@@ -176,11 +176,11 @@ const updateSelectedSoftware = () => {
   });
 };
 
-const updateRemovePCIButton = () => {
-  const pciSelect = document.getElementById("pci");
-  const selectedOption = pciSelect.options[pciSelect.selectedIndex];
-  const removePCIButton = document.getElementById("removePCIButton");
-  removePCIButton.disabled = !selectedOption || !selectedPCIs.includes(selectedOption.value);
+const updateRemoveHostDeviceButton = () => {
+  const hostDeviceSelect = document.getElementById("hostdevice");
+  const selectedOption = hostDeviceSelect.options[hostDeviceSelect.selectedIndex];
+  const removeHostDeviceButton = document.getElementById("removeHostDeviceButton");
+  removeHostDeviceButton.disabled = !selectedOption || !selectedHostDevices.includes(selectedOption.value);
 };
 
 const updateAddSoftwareButton = () => {
@@ -197,9 +197,9 @@ const updateRemoveSoftwareButton = () => {
   removeSoftwareButton.disabled = !selectedOption || !selectedSoftware.has(selectedOption.value);
 };
 
-const showSelectedPCIsSection = () => {
-  const selectedPCIsSection = document.getElementById("selectedPCIsSection");
-  selectedPCIsSection.style.display = selectedPCIs.length > 0 ? "block" : "none";
+const showSelectedHostDevicesSection = () => {
+  const selectedHostDevicesSection = document.getElementById("selectedHostDevicesSection");
+  selectedHostDevicesSection.style.display = selectedHostDevices.length > 0 ? "block" : "none";
 };
 
 const showSelectedSoftwareSection = () => {
@@ -208,7 +208,6 @@ const showSelectedSoftwareSection = () => {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const configForm = document.getElementById("config-form");
   if(localStorage.getItem('sockets')) { configForm.elements.sockets.value = localStorage.getItem('sockets') };
   if(localStorage.getItem('cores')) { configForm.elements.cores.value = localStorage.getItem('cores') };
@@ -218,10 +217,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if(localStorage.getItem('storage')) { configForm.elements.storage.value = localStorage.getItem('storage') };
   if(localStorage.getItem('language')) { configForm.elements.language.value = localStorage.getItem('language') };
   if(localStorage.getItem('keyboard')) { configForm.elements.keyboard.value = localStorage.getItem('keyboard') };
-  if(localStorage.getItem('pci')) { 
-    selectedPCIs = JSON.parse(localStorage.getItem('pci'));
-    updateSelectedPCIs();
-    showSelectedPCIsSection();
+  if(localStorage.getItem('hostdevice')) { 
+    selectedHostDevices = JSON.parse(localStorage.getItem('hostdevice'));
+    updateSelectedHostDevices();
+    showSelectedHostDevicesSection();
   };
   if(localStorage.getItem('software')) { 
     selectedSoftware = new Set(JSON.parse(localStorage.getItem('software')));
@@ -229,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showSelectedSoftwareSection();
   };
 
-  updateRemovePCIButton();
+  updateRemoveHostDeviceButton();
   updateAddSoftwareButton();
   updateRemoveSoftwareButton();
 });
@@ -243,28 +242,21 @@ document.getElementById("config-form").addEventListener("submit", async (event) 
   localStorage.setItem('frequency', event.target.elements.frequency.value);
   localStorage.setItem('memory', event.target.elements.memory.value);
   localStorage.setItem('storage', event.target.elements.storage.value);
-  localStorage.setItem('pci', JSON.stringify(selectedPCIs));
+  localStorage.setItem('hostdevice', JSON.stringify(selectedHostDevices));
   localStorage.setItem('software', JSON.stringify(Array.from(selectedSoftware)));
   localStorage.setItem('language', event.target.elements.language.value);
   localStorage.setItem('keyboard', event.target.elements.keyboard.value);
 
   const jsonData = {
-    hardware: {
-      cpu: {
-        sockets: parseInt(event.target.elements.sockets.value),
-        cores: parseInt(event.target.elements.cores.value),
-        threads: parseInt(event.target.elements.threads.value),
-      },
-      frequency: parseFloat(event.target.elements.frequency.value),
-      memory: parseFloat(event.target.elements.memory.value),
-      storage: parseFloat(event.target.elements.storage.value),
-      pci: selectedPCIs,
+    cpu: {
+      sockets: parseInt(event.target.elements.sockets.value),
+      cores: parseInt(event.target.elements.cores.value),
+      threads: parseInt(event.target.elements.threads.value),
+      frequency: parseFloat(event.target.elements.frequency.value)
     },
-    software: "Win10_01",   //Array.from(selectedSoftware).join(","));
-    preferences: {
-      language: event.target.elements.language.value,
-      keyboard: event.target.elements.keyboard.value,
-    },
+    memory: parseFloat(event.target.elements.memory.value),
+    hostdevices: selectedHostDevices,
+    config: Array.from(selectedSoftware)[0]
   };
 
   document.getElementById('form-data').parentElement.style.display = 'block';
@@ -272,7 +264,7 @@ document.getElementById("config-form").addEventListener("submit", async (event) 
   document.getElementById('form-data').textContent = JSON.stringify(jsonData, null, 2);
   
   try {
-    const response = await fetch( serverURL + '/vm/', {
+    const response = await fetch( serverURL + '/domain/i/', {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
