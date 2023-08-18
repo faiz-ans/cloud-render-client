@@ -270,7 +270,7 @@ document.getElementById("config-form").addEventListener("submit", async (event) 
     },
     memory: parseFloat(event.target.elements.memory.value),
     hostdevices: selectedHostDevices,
-    config: Array.from(selectedSoftware)[0]
+    image: Array.from(selectedSoftware)[0]
   };
 
   document.getElementById('form-data').parentElement.style.display = 'block';
@@ -278,7 +278,7 @@ document.getElementById("config-form").addEventListener("submit", async (event) 
   document.getElementById('form-data').textContent = JSON.stringify(jsonData, null, 2);
   
   try {
-    const response = await fetch( serverURL + '/domain/i/', {
+    const response = await fetch( serverURL + '/vm/', {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
